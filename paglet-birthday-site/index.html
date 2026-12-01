@@ -1,0 +1,953 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --cream: #fff8ef;
+  --pink: #ffb7c9;
+  --hot-pink: #e83365;
+  --red: #941b3d;
+  --dark-red: #650d2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #fff0e8;
+  color: var(--dark-red);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+#app {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 20%, #ffc5d6 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, #ffd8b5 0, transparent 35%),
+    #fff2e8;
+}
+
+/* Background checkered pattern */
+
+#app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(45deg, #ffb7c9 25%, transparent 25%),
+    linear-gradient(-45deg, #ffb7c9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ffb7c9 75%),
+    linear-gradient(-45deg, transparent 75%, #ffb7c9 75%);
+  background-size: 38px 38px;
+  background-position: 0 0, 0 19px, 19px -19px, -19px 0;
+}
+
+/* Screen container */
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  min-height: 650px;
+  padding: 50px 30px;
+  border: 9px solid transparent;
+  border-radius: 35px;
+  background:
+    linear-gradient(var(--cream), var(--cream)) padding-box,
+    repeating-linear-gradient(
+      45deg,
+      #b51d46 0 12px,
+      #fff4e8 12px 24px
+    ) border-box;
+  box-shadow:
+    0 25px 80px rgba(153, 30, 66, 0.15),
+    0 0 40px rgba(255, 133, 174, 0.2);
+  text-align: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: screenEnter 0.8s ease both;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 11px 23px;
+  border-radius: 50px;
+  background: #ffe0e8;
+  color: #a31d48;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  box-shadow: 0 0 20px #ffb8cb80;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: var(--hot-pink);
+}
+
+.subtitle {
+  color: #a46c7b;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin: 0 auto 30px;
+}
+
+.heart {
+  font-size: 65px;
+  margin: 15px 0 30px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+}
+
+/* Buttons */
+
+.primary-btn {
+  padding: 17px 35px;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(135deg, #e52e60, #b51c49);
+  box-shadow:
+    0 10px 25px #e52e6040,
+    0 0 25px #ff8fb880;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow:
+    0 15px 35px #e52e6060,
+    0 0 40px #ff8fb8;
+}
+
+.secondary-btn {
+  padding: 15px 30px;
+  border-radius: 50px;
+  background: #fff0f4;
+  border: 2px solid #ffc0d0;
+  color: #a31d48;
+  font-weight: 700;
+}
+
+/* Gift box screens */
+
+.gift-area {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 25px auto 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gift {
+  position: relative;
+  font-size: 145px;
+  cursor: pointer;
+  filter: drop-shadow(0 15px 20px #e52e6040);
+  animation: giftFloat 2.5s ease-in-out infinite;
+  transition: 0.5s;
+  user-select: none;
+}
+
+.gift:hover {
+  transform: scale(1.12) rotate(-5deg);
+  filter: drop-shadow(0 0 30px #ff83ad);
+}
+
+.gift.opening {
+  animation: giftOpen 0.8s forwards;
+}
+
+@keyframes giftFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes giftOpen {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  50% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(0) rotate(30deg); opacity: 0; }
+}
+
+.gift-glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #ff75a5;
+  filter: blur(60px);
+  opacity: 0.45;
+  animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { opacity: 0.25; transform: scale(0.8); }
+  to { opacity: 0.65; transform: scale(1.2); }
+}
+
+.box-note {
+  background: #ffe6ed;
+  border: 1px solid #ffc3d3;
+  border-radius: 20px;
+  padding: 18px 25px;
+  max-width: 420px;
+  margin-bottom: 25px;
+  color: #9c3555;
+  box-shadow: 0 0 25px #ffb7c940;
+}
+
+/* Progress dots */
+
+.progress {
+  display: flex;
+  gap: 9px;
+  margin-top: 30px;
+}
+
+.progress span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f2c2d0;
+  transition: 0.3s;
+}
+
+.progress span.done {
+  background: #df2d60;
+  box-shadow: 0 0 12px #ff8fb8;
+}
+
+/* Final reveal */
+
+#screen5 {
+  width: min(100%, 1000px);
+  min-height: 750px;
+  background:
+    radial-gradient(circle at center, #250b19, #09060b 75%);
+  border: 2px solid #ffb3c9;
+  box-shadow:
+    0 0 35px #ff6e9b60,
+    0 0 100px #ff6e9b30,
+    inset 0 0 60px #ff6e9b15;
+  color: #fff0f5;
+}
+
+#screen5 .badge {
+  background: #47172b;
+  color: #ffb8ce;
+}
+
+#screen5 h1 {
+  color: #fff2f5;
+  font-size: clamp(32px, 5vw, 55px);
+}
+
+#screen5 .subtitle {
+  color: #d8a5b7;
+}
+
+/* Portrait frame */
+
+.portrait-frame {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 25px auto;
+  padding: 12px;
+  border-radius: 25px;
+  background: #080609;
+  border: 1px solid #ff9dbd;
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+  box-shadow:
+    0 0 20px #ff8fb840,
+    0 0 60px #ff5c9b30;
+}
+
+.sorry-portrait {
+  position: relative;
+  z-index: 1;
+}
+
+.sorry-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sorry-particle {
+  position: absolute;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  color: rgba(255, 170, 210, 0.8);
+  text-shadow:
+    0 0 5px rgba(255, 100, 180, 0.8),
+    0 0 12px rgba(255, 60, 150, 0.5),
+    0 0 24px rgba(255, 60, 150, 0.25);
+  animation:
+    sorry-float var(--duration) linear forwards,
+    sorry-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes sorry-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rotation));
+    opacity: 0;
+  }
+  10%, 85% { opacity: var(--opacity); }
+  100% {
+    transform: translate3d(var(--drift), var(--travel), 0) rotate(var(--rotation));
+    opacity: 0;
+  }
+}
+
+@keyframes sorry-glow {
+  from { filter: brightness(0.75); }
+  to { filter: brightness(1.5); }
+}
+
+/* Keep the original image intact */
+
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 15px;
+  opacity: 0;
+  filter: brightness(0.15);
+  transform: scale(0.96);
+  transition:
+    opacity 2s ease,
+    filter 3s ease,
+    transform 2.5s ease;
+}
+
+/* Revealed image */
+
+.portrait-frame.revealed img {
+  opacity: 1;
+  filter: brightness(1);
+  transform: scale(1);
+}
+
+/* Glowing reveal layer */
+
+.reveal-light {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      #ffb2d580 50deg,
+      #fff3d980 80deg,
+      transparent 130deg,
+      transparent 360deg
+    );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.portrait-frame.revealing .reveal-light {
+  opacity: 1;
+  animation: revealSweep 3.5s ease-in-out forwards;
+}
+
+@keyframes revealSweep {
+  0% {
+    transform: rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: 0.8; }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Glow border */
+
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 27px;
+  border: 2px solid #ff9fc4;
+  box-shadow:
+    0 0 20px #ff70a8,
+    0 0 45px #ff70a870;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.portrait-frame.revealing::before {
+  animation: borderGlow 3s ease forwards;
+}
+
+@keyframes borderGlow {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+/* Floating sorry particles */
+
+.particle {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  color: #ffb7d0;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 0 10px #ff4f94;
+  animation: particleRise 4s linear forwards;
+}
+
+@keyframes particleRise {
+  from {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  15% { opacity: 1; }
+  to {
+    transform: translateY(-250px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Sparkles */
+
+.sparkle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: #fff4c5;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px #fff4c5,
+    0 0 20px #ff85b2;
+  pointer-events: none;
+  z-index: 4;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  #app {
+    padding: 12px;
+  }
+
+  .screen {
+    min-height: 620px;
+    padding: 35px 18px;
+    border-width: 6px;
+    border-radius: 25px;
+  }
+
+  h1 {
+    font-size: 42px;
+  }
+
+  .gift {
+    font-size: 115px;
+  }
+
+  .gift-area {
+    height: 180px;
+  }
+
+  .portrait-frame {
+    width: 100%;
+    padding: 7px;
+  }
+
+  #screen5 {
+    min-height: auto;
+    padding: 35px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+  <!-- SCREEN 1 -->
+  <section class="screen active" id="screen1">
+
+    <div class="badge">✦ A LITTLE SOMETHING ✦</div>
+
+    <h1>
+      I made<br>
+      <span>something</span><br>
+      for you.
+    </h1>
+
+    <div class="heart">♡</div>
+
+    <p class="subtitle">
+      A tiny surprise, made with a little love<br>
+      and a whole lot of effort.
+    </p>
+
+    <button class="primary-btn" onclick="goToScreen(2)">
+      LET'S OPEN IT ♡
+    </button>
+
+    <div class="progress">
+      <span class="done"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 2 -->
+  <section class="screen" id="screen2">
+
+    <div class="badge">🎁 THE FIRST SURPRISE</div>
+
+    <h1>Something is<br><span>waiting inside.</span></h1>
+
+    <p class="subtitle">
+      But you have to open the first little box.
+    </p>
+
+    <div class="gift-area">
+      <div class="gift-glow"></div>
+      <div class="gift" onclick="openGift(2)">🎁</div>
+    </div>
+
+    <div class="box-note">
+      A little box, with a little secret.
+    </div>
+
+    <p class="subtitle">Tap the gift to open it ✨</p>
+
+    <div class="progress">
+      <span class="done"></span>
+      <span class="done"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 3 -->
+  <section class="screen" id="screen3">
+
+    <div class="badge">💌 ONE MORE LAYER</div>
+
+    <h1>Wait... there's<br><span>another one?</span></h1>
+
+    <p class="subtitle">
+      Some surprises are hidden inside other surprises.
+    </p>
+
+    <div class="gift-area">
+      <div class="gift-glow"></div>
+      <div class="gift" onclick="openGift(3)">🎀</div>
+    </div>
+
+    <div class="box-note">
+      You're getting closer to the little thing I made.
+    </div>
+
+    <p class="subtitle">Open this one too ♡</p>
+
+    <div class="progress">
+      <span class="done"></span>
+      <span class="done"></span>
+      <span class="done"></span>
+      <span></span>
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 4 -->
+  <section class="screen" id="screen4">
+
+    <div class="badge">✨ THE LAST LITTLE BOX</div>
+
+    <h1>Almost there...<br><span>one last gift.</span></h1>
+
+    <p class="subtitle">
+      This one is a little different.<br>
+      Take a deep breath and open it.
+    </p>
+
+    <div class="gift-area">
+      <div class="gift-glow"></div>
+      <div class="gift" onclick="openGift(4)">💝</div>
+    </div>
+
+    <div class="box-note">
+      I hope this makes you smile.
+    </div>
+
+    <p class="subtitle">The final surprise is inside ♡</p>
+
+    <div class="progress">
+      <span class="done"></span>
+      <span class="done"></span>
+      <span class="done"></span>
+      <span class="done"></span>
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- SCREEN 5: FINAL PORTRAIT -->
+  <section class="screen" id="screen5">
+
+    <div class="badge">♡ MADE JUST FOR YOU ♡</div>
+
+    <h1>
+      This one's<br>
+      <span>for you.</span>
+    </h1>
+
+    <p class="subtitle">
+      I wanted to make something that says<br>
+      what words sometimes cannot.
+    </p>
+
+    <div class="portrait-frame sorry-canvas" id="portraitFrame">
+
+      <!-- Your existing generated portrait -->
+      <img
+        id="portrait"
+        class="sorry-portrait"
+        src="assets/surprise-card.webp"
+        alt="A portrait made with Sorry words"
+      >
+
+      <div class="reveal-light"></div>
+      <div class="sorry-particles" aria-hidden="true"></div>
+
+    </div>
+
+    <p class="subtitle" id="finalMessage">
+      Every little word carries a feeling. ♡
+    </p>
+
+    <button class="secondary-btn" onclick="replay()">
+      Replay the surprise ↻
+    </button>
+
+  </section>
+
+</div>
+
+
+<script>
+
+/* Screen navigation */
+
+function goToScreen(number) {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const nextScreen = document.getElementById("screen" + number);
+
+  nextScreen.classList.add("active");
+
+  if (number === 5) {
+    startFinalReveal();
+  }
+
+}
+
+
+/* Gift opening animation */
+
+function openGift(screenNumber) {
+
+  const gift = document.querySelector(
+    "#screen" + screenNumber + " .gift"
+  );
+
+  if (gift.classList.contains("opening")) return;
+
+  gift.classList.add("opening");
+
+  createGiftParticles();
+
+  setTimeout(() => {
+
+    goToScreen(screenNumber + 1);
+
+    gift.classList.remove("opening");
+
+  }, 750);
+
+}
+
+
+/* Gift opening particles */
+
+function createGiftParticles() {
+
+  const emojis = ["✨", "♡", "💖", "✦", "🎀"];
+
+  for (let i = 0; i < 18; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.textContent =
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.top = 50 + Math.random() * 30 + "vh";
+    particle.style.fontSize = 15 + Math.random() * 18 + "px";
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 4000);
+
+  }
+
+}
+
+
+/* Final portrait reveal */
+
+function startFinalReveal() {
+
+  const frame = document.getElementById("portraitFrame");
+  const portrait = document.getElementById("portrait");
+
+  frame.classList.remove("revealing", "revealed");
+
+  portrait.style.opacity = "0";
+  portrait.style.filter = "brightness(0.15)";
+
+  // Start suspense
+  setTimeout(() => {
+
+    frame.classList.add("revealing");
+
+    createSorryParticles();
+    createSparkles();
+
+  }, 500);
+
+  // Reveal the actual image
+  setTimeout(() => {
+
+    frame.classList.add("revealed");
+
+    portrait.style.opacity = "1";
+    portrait.style.filter = "brightness(1)";
+
+  }, 1800);
+
+}
+
+
+/* Floating Sorry words inside the portrait */
+
+let sorryParticleTimer = null;
+
+function createSorryParticles() {
+
+  const words = [
+    "Sorry",
+    "I'm sorry bubbu",
+    "♡",
+    "Sorry...",
+    "Sorry Sonai",
+    "Sorry ♡",
+    "I'm really sorry",
+    "Sorry ❤️",
+    "Please forgive me",
+    "Sorry, my love",
+    "One little sorry",
+    "🩷"
+  ];
+
+  const particleLayer = document.querySelector("#portraitFrame .sorry-particles");
+  const maxParticles = 35;
+
+  if (!particleLayer) return;
+
+  function createParticle() {
+    if (
+      !document.getElementById("screen5").classList.contains("active") ||
+      particleLayer.childElementCount >= maxParticles
+    ) {
+      return;
+    }
+
+    const particle = document.createElement("span");
+    const duration = 5 + Math.random() * 8;
+
+    particle.className = "sorry-particle";
+    particle.textContent = words[Math.floor(Math.random() * words.length)];
+    particle.style.left = `${Math.random() * 90 + 5}%`;
+    particle.style.top = `${Math.random() * 90 + 5}%`;
+    particle.style.fontSize = `${10 + Math.random() * 9}px`;
+    particle.style.setProperty("--duration", `${duration}s`);
+    particle.style.setProperty("--drift", `${(Math.random() - 0.5) * 100}px`);
+    particle.style.setProperty("--travel", `${-(60 + Math.random() * 180)}px`);
+    particle.style.setProperty("--opacity", 0.35 + Math.random() * 0.55);
+    particle.style.setProperty("--rotation", `${(Math.random() - 0.5) * 15}deg`);
+
+    particle.addEventListener("animationend", event => {
+      if (event.animationName === "sorry-float") particle.remove();
+    });
+
+    particleLayer.appendChild(particle);
+  }
+
+  if (particleLayer.childElementCount === 0) {
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createParticle, i * 180);
+    }
+  }
+
+  if (!sorryParticleTimer) {
+    sorryParticleTimer = setInterval(createParticle, 350);
+  }
+
+}
+
+
+/* Magical glowing sparkles */
+
+function createSparkles() {
+
+  for (let i = 0; i < 35; i++) {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+
+    sparkle.style.animationDelay =
+      Math.random() * 2 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 10000);
+
+  }
+
+}
+
+
+/* Replay entire journey */
+
+function replay() {
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById("screen1").classList.add("active");
+
+  const frame = document.getElementById("portraitFrame");
+
+  frame.classList.remove("revealing", "revealed");
+  frame.querySelector(".sorry-particles").replaceChildren();
+
+}
+
+</script>
+
+</body>
+</html>
